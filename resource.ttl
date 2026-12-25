@@ -1,0 +1,168 @@
+@prefix :    <http://example.org/lol/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Regions
+:Ionia a :Region ;
+  :GameEntity.id "reg-ionia" ;
+  :GameEntity.name "Ionia" ;
+  :Region.capital "Placidium" ;
+  :Region.continent "Valor" .
+
+:Demacia a :Region ;
+  :GameEntity.id "reg-demacia" ;
+  :GameEntity.name "Demacia" ;
+  :Region.capital "Demacia City" ;
+  :Region.continent "Valor" .
+
+# Roles
+:MageRole a :Role ;
+  :GameEntity.id "role-mage" ;
+  :GameEntity.name "Mage" ;
+  :Role.archetype "Burst/Control" .
+
+:FighterRole a :Role ;
+  :GameEntity.id "role-fighter" ;
+  :GameEntity.name "Fighter" ;
+  :Role.archetype "Skirmisher" .
+
+# Runes
+:Electrocute a :Rune ;
+  :GameEntity.id "rune-electrocute" ;
+  :GameEntity.name "Electrocute" ;
+  :Rune.isKeystone "true"^^xsd:boolean ;
+  :Rune.path "Domination" ;
+  :Rune.slot "0"^^xsd:int .
+
+:Conqueror a :Rune ;
+  :GameEntity.id "rune-conqueror" ;
+  :GameEntity.name "Conqueror" ;
+  :Rune.isKeystone "true"^^xsd:boolean ;
+  :Rune.path "Precision" ;
+  :Rune.slot "0"^^xsd:int .
+
+# Items
+:LudensCompanion a :Item ;
+  :GameEntity.id "item-luden" ;
+  :GameEntity.name "Luden's Companion" ;
+  :Item.bonusAP "95"^^xsd:int ;
+  :Item.bonusAttack "0"^^xsd:int ;
+  :Item.goldCost "2900"^^xsd:int ;
+  :Item.tier :ItemTier.LEGENDARY .
+
+:Eclipse a :Item ;
+  :GameEntity.id "item-eclipse" ;
+  :GameEntity.name "Eclipse" ;
+  :Item.bonusAP "0"^^xsd:int ;
+  :Item.bonusAttack "70"^^xsd:int ;
+  :Item.goldCost "2900"^^xsd:int ;
+  :Item.tier :ItemTier.LEGENDARY .
+
+# Abilities
+:Charm a :Ability ;
+  :GameEntity.id "ab-charm" ;
+  :GameEntity.name "Charm" ;
+  :Ability.cooldown "12.0"^^xsd:float ;
+  :Ability.damageType :DamageType.MAGIC ;
+  :Ability.keyBind "E" ;
+  :Ability.manaCost "50.0"^^xsd:float .
+
+:SonicWave a :Ability ;
+  :GameEntity.id "ab-sonicwave" ;
+  :GameEntity.name "Sonic Wave" ;
+  :Ability.cooldown "10.0"^^xsd:float ;
+  :Ability.damageType :DamageType.PHYSICAL ;
+  :Ability.keyBind "Q" ;
+  :Ability.manaCost "50.0"^^xsd:float .
+
+# Skins
+:SpiritBlossomAhri a :Skin ;
+  :GameEntity.id "skin-sb-ahri" ;
+  :GameEntity.name "Spirit Blossom Ahri" ;
+  :Skin.rarity "Legendary" ;
+  :Skin.releaseDate "2020-08-06"^^xsd:date ;
+  :Skin.rpCost "1820"^^xsd:int .
+
+:GodFistLeeSin a :Skin ;
+  :GameEntity.id "skin-gf-leesin" ;
+  :GameEntity.name "God Fist Lee Sin" ;
+  :Skin.rarity "Legendary" ;
+  :Skin.releaseDate "2017-03-30"^^xsd:date ;
+  :Skin.rpCost "1820"^^xsd:int .
+
+# Champions
+:Ahri a :Champion ;
+  :GameEntity.id "champ-ahri" ;
+  :GameEntity.name "Ahri" ;
+  :GameEntity.description "Nine-tailed fox mage" ;
+  :Champion.title "the Nine-Tailed Fox" ;
+  :Champion.baseHealth "590"^^xsd:int ;
+  :Champion.damageType :DamageType.MAGIC ;
+  :Champion.primaryLane :Lane.MID ;
+  :Champion.releaseYear "2011"^^xsd:int ;
+  :Champion.resourceType :ResourceType.MANA ;
+  :Champion.belongsToRegion :Ionia ;
+  :Champion.playsRole :MageRole ;
+  :Champion.usesRune :Electrocute ;
+  :Champion.hasAbility :Charm ;
+  :Champion.hasSkin :SpiritBlossomAhri ;
+  :Champion.buildsItem :LudensCompanion .
+
+:LeeSin a :Champion ;
+  :GameEntity.id "champ-leesin" ;
+  :GameEntity.name "Lee Sin" ;
+  :GameEntity.description "Ionians monk fighter" ;
+  :Champion.title "the Blind Monk" ;
+  :Champion.baseHealth "632"^^xsd:int ;
+  :Champion.damageType :DamageType.PHYSICAL ;
+  :Champion.primaryLane :Lane.JUNGLE ;
+  :Champion.releaseYear "2011"^^xsd:int ;
+  :Champion.resourceType :ResourceType.ENERGY ;
+  :Champion.belongsToRegion :Ionia ;
+  :Champion.playsRole :FighterRole ;
+  :Champion.usesRune :Conqueror ;
+  :Champion.hasAbility :SonicWave ;
+  :Champion.hasSkin :GodFistLeeSin ;
+  :Champion.buildsItem :Eclipse .
+
+# Tournaments & Matches
+:Worlds2026 a :Tournament ;
+  :GameEntity.id "tour-worlds-2026" ;
+  :GameEntity.name "Worlds 2026" ;
+  :Tournament.location "Seoul" ;
+  :Tournament.prizePoolUSD "2250000"^^xsd:int ;
+  :Tournament.year "2026"^^xsd:int ;
+  :Tournament.containsMatch :Match_Worlds_Final .
+
+:Match_Worlds_Final a :Match ;
+  :GameEntity.id "match-worlds-2026-final" ;
+  :GameEntity.name "Worlds 2026 Final" ;
+  :Match.durationMinutes "38"^^xsd:int ;
+  :Match.matchDate "2026-11-01"^^xsd:date ;
+  :Match.patchVersion "16.21" ;
+  :Match.wonBy :T1 .
+
+# Teams & Players
+:T1 a :Team ;
+  :GameEntity.id "team-t1" ;
+  :GameEntity.name "T1" ;
+  :Team.foundedYear "2002"^^xsd:int ;
+  :Team.league "LCK" ;
+  :Team.tag "T1" ;
+  :Team.competesIn :Worlds2026 .
+
+:G2 a :Team ;
+  :GameEntity.id "team-g2" ;
+  :GameEntity.name "G2 Esports" ;
+  :Team.foundedYear "2014"^^xsd:int ;
+  :Team.league "LEC" ;
+  :Team.tag "G2" ;
+  :Team.competesIn :Worlds2026 .
+
+:Faker a :Player ;
+  :GameEntity.id "player-faker" ;
+  :GameEntity.name "Lee Sang-hyeok" ;
+  :Player.ign "Faker" ;
+  :Player.mainLane :Lane.MID ;
+  :Player.nationality "South Korea" ;
+  :Player.peakRank "Challenger" ;
+  :Player.playsFor :T1 .

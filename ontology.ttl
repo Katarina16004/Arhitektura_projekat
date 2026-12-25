@@ -1,0 +1,375 @@
+@prefix :     <http://example.org/lol/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Base class
+:GameEntity a rdfs:Class ;
+  rdfs:label "GameEntity" .
+
+:GameEntity.id a rdf:Property ;
+  rdfs:label "id" ;
+  rdfs:domain :GameEntity ;
+  rdfs:range xsd:string .
+
+:GameEntity.name a rdf:Property ;
+  rdfs:label "name" ;
+  rdfs:domain :GameEntity ;
+  rdfs:range xsd:string .
+
+:GameEntity.description a rdf:Property ;
+  rdfs:label "description" ;
+  rdfs:domain :GameEntity ;
+  rdfs:range xsd:string .
+
+# Enumerations
+:DamageType a rdfs:Class ;
+  rdfs:label "DamageType" .
+
+:DamageType.PHYSICAL a :DamageType ;
+  rdfs:label "PHYSICAL" .
+
+:DamageType.MAGIC a :DamageType ;
+  rdfs:label "MAGIC" .
+
+:DamageType.TRUE a :DamageType ;
+  rdfs:label "TRUE" .
+
+:Lane a rdfs:Class ;
+  rdfs:label "Lane" .
+
+:Lane.TOP a :Lane ;
+  rdfs:label "TOP" .
+
+:Lane.JUNGLE a :Lane ;
+  rdfs:label "JUNGLE" .
+
+:Lane.MID a :Lane ;
+  rdfs:label "MID" .
+
+:Lane.BOT a :Lane ;
+  rdfs:label "BOT" .
+
+:Lane.SUPPORT a :Lane ;
+  rdfs:label "SUPPORT" .
+
+:ResourceType a rdfs:Class ;
+  rdfs:label "ResourceType" .
+
+:ResourceType.MANA a :ResourceType ;
+  rdfs:label "MANA" .
+
+:ResourceType.ENERGY a :ResourceType ;
+  rdfs:label "ENERGY" .
+
+:ResourceType.HEALTH a :ResourceType ;
+  rdfs:label "HEALTH" .
+
+:ResourceType.FLOW a :ResourceType ;
+  rdfs:label "FLOW" .
+
+:ResourceType.MANALESS a :ResourceType ;
+  rdfs:label "MANALESS" .
+
+:ItemTier a rdfs:Class ;
+  rdfs:label "ItemTier" .
+
+:ItemTier.STARTER a :ItemTier ;
+  rdfs:label "STARTER" .
+
+:ItemTier.BASIC a :ItemTier ;
+  rdfs:label "BASIC" .
+
+:ItemTier.EPIC a :ItemTier ;
+  rdfs:label "EPIC" .
+
+:ItemTier.LEGENDARY a :ItemTier ;
+  rdfs:label "LEGENDARY" .
+
+:ItemTier.MYTHIC a :ItemTier ;
+  rdfs:label "MYTHIC" .
+
+# Ability
+:Ability a rdfs:Class ;
+  rdfs:label "Ability" ;
+  rdfs:subClassOf :GameEntity .
+
+:Ability.cooldown a rdf:Property ;
+  rdfs:label "cooldown" ;
+  rdfs:domain :Ability ;
+  rdfs:range xsd:float .
+
+:Ability.damageType a rdf:Property ;
+  rdfs:label "damageType" ;
+  rdfs:domain :Ability ;
+  rdfs:range :DamageType .
+
+:Ability.keyBind a rdf:Property ;
+  rdfs:label "keyBind" ;
+  rdfs:domain :Ability ;
+  rdfs:range xsd:string .
+
+:Ability.manaCost a rdf:Property ;
+  rdfs:label "manaCost" ;
+  rdfs:domain :Ability ;
+  rdfs:range xsd:float .
+
+# Champion
+:Champion a rdfs:Class ;
+  rdfs:label "Champion" ;
+  rdfs:subClassOf :GameEntity .
+
+:Champion.baseHealth a rdf:Property ;
+  rdfs:label "baseHealth" ;
+  rdfs:domain :Champion ;
+  rdfs:range xsd:int .
+
+:Champion.damageType a rdf:Property ;
+  rdfs:label "damageType" ;
+  rdfs:domain :Champion ;
+  rdfs:range :DamageType .
+
+:Champion.primaryLane a rdf:Property ;
+  rdfs:label "primaryLane" ;
+  rdfs:domain :Champion ;
+  rdfs:range :Lane .
+
+:Champion.releaseYear a rdf:Property ;
+  rdfs:label "releaseYear" ;
+  rdfs:domain :Champion ;
+  rdfs:range xsd:int .
+
+:Champion.resourceType a rdf:Property ;
+  rdfs:label "resourceType" ;
+  rdfs:domain :Champion ;
+  rdfs:range :ResourceType .
+
+:Champion.title a rdf:Property ;
+  rdfs:label "title" ;
+  rdfs:domain :Champion ;
+  rdfs:range xsd:string .
+
+:Champion.belongsToRegion a rdf:Property ;
+  rdfs:label "belongsToRegion" ;
+  rdfs:domain :Champion ;
+  rdfs:range :Region .
+
+:Champion.buildsItem a rdf:Property ;
+  rdfs:label "buildsItem" ;
+  rdfs:domain :Champion ;
+  rdfs:range :Item .
+
+:Champion.playsRole a rdf:Property ;
+  rdfs:label "playsRole" ;
+  rdfs:domain :Champion ;
+  rdfs:range :Role .
+
+:Champion.usesRune a rdf:Property ;
+  rdfs:label "usesRune" ;
+  rdfs:domain :Champion ;
+  rdfs:range :Rune .
+
+:Champion.hasAbility a rdf:Property ;
+  rdfs:label "hasAbility" ;
+  rdfs:domain :Champion ;
+  rdfs:range :Ability .
+
+:Champion.hasSkin a rdf:Property ;
+  rdfs:label "hasSkin" ;
+  rdfs:domain :Champion ;
+  rdfs:range :Skin .
+
+# Item
+:Item a rdfs:Class ;
+  rdfs:label "Item" ;
+  rdfs:subClassOf :GameEntity .
+
+:Item.bonusAP a rdf:Property ;
+  rdfs:label "bonusAP" ;
+  rdfs:domain :Item ;
+  rdfs:range xsd:int .
+
+:Item.bonusAttack a rdf:Property ;
+  rdfs:label "bonusAttack" ;
+  rdfs:domain :Item ;
+  rdfs:range xsd:int .
+
+:Item.goldCost a rdf:Property ;
+  rdfs:label "goldCost" ;
+  rdfs:domain :Item ;
+  rdfs:range xsd:int .
+
+:Item.tier a rdf:Property ;
+  rdfs:label "tier" ;
+  rdfs:domain :Item ;
+  rdfs:range :ItemTier .
+
+# Match
+:Match a rdfs:Class ;
+  rdfs:label "Match" ;
+  rdfs:subClassOf :GameEntity .
+
+:Match.durationMinutes a rdf:Property ;
+  rdfs:label "durationMinutes" ;
+  rdfs:domain :Match ;
+  rdfs:range xsd:int .
+
+:Match.matchDate a rdf:Property ;
+  rdfs:label "matchDate" ;
+  rdfs:domain :Match ;
+  rdfs:range xsd:date .
+
+:Match.patchVersion a rdf:Property ;
+  rdfs:label "patchVersion" ;
+  rdfs:domain :Match ;
+  rdfs:range xsd:string .
+
+:Match.wonBy a rdf:Property ;
+  rdfs:label "wonBy" ;
+  rdfs:domain :Match ;
+  rdfs:range :Team .
+
+# Player
+:Player a rdfs:Class ;
+  rdfs:label "Player" ;
+  rdfs:subClassOf :GameEntity .
+
+:Player.ign a rdf:Property ;
+  rdfs:label "ign" ;
+  rdfs:domain :Player ;
+  rdfs:range xsd:string .
+
+:Player.mainLane a rdf:Property ;
+  rdfs:label "mainLane" ;
+  rdfs:domain :Player ;
+  rdfs:range :Lane .
+
+:Player.nationality a rdf:Property ;
+  rdfs:label "nationality" ;
+  rdfs:domain :Player ;
+  rdfs:range xsd:string .
+
+:Player.peakRank a rdf:Property ;
+  rdfs:label "peakRank" ;
+  rdfs:domain :Player ;
+  rdfs:range xsd:string .
+
+:Player.playsFor a rdf:Property ;
+  rdfs:label "playsFor" ;
+  rdfs:domain :Player ;
+  rdfs:range :Team .
+
+# Region
+:Region a rdfs:Class ;
+  rdfs:label "Region" ;
+  rdfs:subClassOf :GameEntity .
+
+:Region.capital a rdf:Property ;
+  rdfs:label "capital" ;
+  rdfs:domain :Region ;
+  rdfs:range xsd:string .
+
+:Region.continent a rdf:Property ;
+  rdfs:label "continent" ;
+  rdfs:domain :Region ;
+  rdfs:range xsd:string .
+
+# Role
+:Role a rdfs:Class ;
+  rdfs:label "Role" ;
+  rdfs:subClassOf :GameEntity .
+
+:Role.archetype a rdf:Property ;
+  rdfs:label "archetype" ;
+  rdfs:domain :Role ;
+  rdfs:range xsd:string .
+
+# Rune
+:Rune a rdfs:Class ;
+  rdfs:label "Rune" ;
+  rdfs:subClassOf :GameEntity .
+
+:Rune.isKeystone a rdf:Property ;
+  rdfs:label "isKeystone" ;
+  rdfs:domain :Rune ;
+  rdfs:range xsd:boolean .
+
+:Rune.path a rdf:Property ;
+  rdfs:label "path" ;
+  rdfs:domain :Rune ;
+  rdfs:range xsd:string .
+
+:Rune.slot a rdf:Property ;
+  rdfs:label "slot" ;
+  rdfs:domain :Rune ;
+  rdfs:range xsd:int .
+
+# Skin
+:Skin a rdfs:Class ;
+  rdfs:label "Skin" ;
+  rdfs:subClassOf :GameEntity .
+
+:Skin.rarity a rdf:Property ;
+  rdfs:label "rarity" ;
+  rdfs:domain :Skin ;
+  rdfs:range xsd:string .
+
+:Skin.releaseDate a rdf:Property ;
+  rdfs:label "releaseDate" ;
+  rdfs:domain :Skin ;
+  rdfs:range xsd:date .
+
+:Skin.rpCost a rdf:Property ;
+  rdfs:label "rpCost" ;
+  rdfs:domain :Skin ;
+  rdfs:range xsd:int .
+
+# Team
+:Team a rdfs:Class ;
+  rdfs:label "Team" ;
+  rdfs:subClassOf :GameEntity .
+
+:Team.foundedYear a rdf:Property ;
+  rdfs:label "foundedYear" ;
+  rdfs:domain :Team ;
+  rdfs:range xsd:int .
+
+:Team.league a rdf:Property ;
+  rdfs:label "league" ;
+  rdfs:domain :Team ;
+  rdfs:range xsd:string .
+
+:Team.tag a rdf:Property ;
+  rdfs:label "tag" ;
+  rdfs:domain :Team ;
+  rdfs:range xsd:string .
+
+:Team.competesIn a rdf:Property ;
+  rdfs:label "competesIn" ;
+  rdfs:domain :Team ;
+  rdfs:range :Tournament .
+
+# Tournament
+:Tournament a rdfs:Class ;
+  rdfs:label "Tournament" ;
+  rdfs:subClassOf :GameEntity .
+
+:Tournament.location a rdf:Property ;
+  rdfs:label "location" ;
+  rdfs:domain :Tournament ;
+  rdfs:range xsd:string .
+
+:Tournament.prizePoolUSD a rdf:Property ;
+  rdfs:label "prizePoolUSD" ;
+  rdfs:domain :Tournament ;
+  rdfs:range xsd:int .
+
+:Tournament.year a rdf:Property ;
+  rdfs:label "year" ;
+  rdfs:domain :Tournament ;
+  rdfs:range xsd:int .
+
+:Tournament.containsMatch a rdf:Property ;
+  rdfs:label "containsMatch" ;
+  rdfs:domain :Tournament ;
+  rdfs:range :Match .
