@@ -1,0 +1,87 @@
+Link: https://query.wikidata.org/
+
+------------------------------------
+1. == Osnovni podaci za League of Legends ==
+
+SELECT ?predicateLabel ?valueLabel
+WHERE {
+  VALUES ?predicate {
+    wdt:P178
+    wdt:P123
+    wdt:P136
+    wdt:P577
+    wdt:P400
+  }
+  wd:Q223341 ?predicate ?value .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,sr". }
+}
+
+
+Izdavač (P123): THQ, Tencent, Riot Games, Garena
+
+Žanr (P136): multiplayer online battle arena
+
+Developer (P178): Riot Games
+
+Platforme (P400): Android, Microsoft Windows, macOS, TGP Box
+
+Datum izlaska (P577): 2009-10-27
+
+------------------------------------
+2. == Igre koje je razvio ili objavio Riot Games ==
+
+SELECT DISTINCT ?game ?gameLabel ?date
+WHERE {
+  ?game wdt:P31 wd:Q7889 .
+  ?game (wdt:P178|wdt:P123) ?company .
+  ?company rdfs:label ?companyLabel .
+  FILTER (CONTAINS(LCASE(?companyLabel), "riot games"))
+  OPTIONAL { ?game wdt:P577 ?date . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,sr". }
+}
+ORDER BY ?date
+LIMIT 30
+
+------------------------------------
+3. == Takmicenja i turniri vezani za League of Legends ==
+
+SELECT DISTINCT ?event ?eventLabel ?startTime
+WHERE {
+  ?event ?p wd:Q223341 .
+  ?event wdt:P31 ?type .
+  ?type rdfs:label ?typeLabel .
+  FILTER (
+    CONTAINS(LCASE(?typeLabel), "tournament") ||
+    CONTAINS(LCASE(?typeLabel), "championship") ||
+    CONTAINS(LCASE(?typeLabel), "competition") ||
+    CONTAINS(LCASE(?typeLabel), "esports")
+  )
+  OPTIONAL { ?event wdt:P580 ?startTime . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,sr". }
+}
+ORDER BY DESC(?startTime)
+LIMIT 25
+
+------------------------------------
+4. == Esports igraci i timovi povezani sa League of Legends ==
+
+SELECT DISTINCT ?entity ?entityLabel ?occupationLabel
+WHERE {
+  ?entity wdt:P641 wd:Q223341 .
+  OPTIONAL { ?entity wdt:P106 ?occupation . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,sr". }
+}
+LIMIT 25
+
+------------------------------------
+5. == Championi iz League of Legendsa ==
+
+SELECT DISTINCT ?champion ?championLabel
+WHERE {
+  ?champion wdt:P31/wdt:P279* wd:Q15632617 ;
+            (wdt:P1080|wdt:P1441) ?val .
+  VALUES ?val { wd:Q223341 wd:Q105221896 }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,sr". }
+}
+ORDER BY ?championLabel
+LIMIT 30

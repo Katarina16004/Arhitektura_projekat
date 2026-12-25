@@ -1,0 +1,86 @@
+Link: https://dbpedia.org/sparql
+
+------------------------------------
+1. == Osnovni podaci ==
+
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+
+SELECT ?property ?value
+WHERE {
+  dbr:League_of_Legends ?property ?value .
+  FILTER (?property IN (
+    dbo:developer,
+    dbo:publisher,
+    dbo:genre,
+    dbo:releaseDate,
+    dbo:computingPlatform
+  ))
+}
+
+------------------------------------
+2. == Video igre od istog izdavaca (RIOT) posle 2000. ==
+
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?videoGame ?releaseDate
+WHERE {
+  ?videoGame a dbo:VideoGame ;
+             dbo:releaseDate ?releaseDate ;
+             dbo:publisher dbr:Riot_Games .
+  FILTER (?releaseDate > "2000-01-01"^^xsd:date)
+}
+ORDER BY ?releaseDate
+LIMIT 30
+
+------------------------------------
+3. == Da li je Riot izdavac Lola ==
+
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbr: <http://dbpedia.org/resource/>
+
+ASK {
+  dbr:League_of_Legends dbo:developer dbr:Riot_Games .
+}
+
+------------------------------------
+4. == Takmicenja i dogadjaji vezani za League of Legends ==
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbr: <http://dbpedia.org/resource/>
+
+SELECT DISTINCT ?entity ?label
+WHERE {
+  ?entity ?p dbr:League_of_Legends ;
+          rdfs:label ?label .
+  FILTER (LANG(?label) = "en")
+  FILTER (
+    CONTAINS(LCASE(?label), "world championship") ||
+    CONTAINS(LCASE(?label), "mid-season") ||
+    CONTAINS(LCASE(?label), "lcs") ||
+    CONTAINS(LCASE(?label), "lec")
+  )
+}
+LIMIT 25
+
+------------------------------------
+5. == Sampionati, igraci i champovi vezani za League of Legends ==
+
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?entity ?label ?category
+WHERE {
+  VALUES ?category {
+    <http://dbpedia.org/resource/Category:League_of_Legends_tournaments>
+    <http://dbpedia.org/resource/Category:League_of_Legends_players>
+    <http://dbpedia.org/resource/Category:League_of_Legends_champions>
+  }
+  ?entity dct:subject ?category ;
+          rdfs:label ?label .
+  FILTER (LANG(?label) = "en")
+}
+ORDER BY ?label
+LIMIT 25
