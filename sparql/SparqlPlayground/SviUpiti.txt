@@ -1,0 +1,138 @@
+1. == Pregled championa ==
+
+PREFIX : <http://example.org/lol/ontology#>
+
+SELECT ?champ ?name ?title
+WHERE {
+  ?champ a :Champion ;
+         :GameEntity.name ?name ;
+         :Champion.title ?title .
+}
+ORDER BY ?name
+
+--------------------------------------------------
+2. == Championi sa itemima i cenom ==
+
+PREFIX : <http://example.org/lol/ontology#>
+
+SELECT ?champName ?itemName ?cost
+WHERE {
+  ?c a :Champion ;
+     :GameEntity.name ?champName ;
+     :Champion.buildsItem ?item .
+  ?item :GameEntity.name ?itemName ;
+        :Item.goldCost ?cost .
+}
+ORDER BY DESC(?cost)
+--------------------------------------------------
+3. == Filtriranje po ukupnom healthu ==
+
+PREFIX : <http://example.org/lol/ontology#>
+
+SELECT ?name ?hp
+WHERE {
+  ?c a :Champion ;
+     :GameEntity.name ?name ;
+     :Champion.baseHealth ?hp .
+  FILTER (?hp > 600)
+}
+--------------------------------------------------
+4. == Prikaz moci i tip dmga ==
+
+PREFIX : <http://example.org/lol/ontology#>
+
+SELECT ?champName ?abilityName ?keyBind ?dmgType
+WHERE {
+  ?c a :Champion ;
+     :GameEntity.name ?champName ;
+     :Champion.hasAbility ?ab .
+  ?ab :GameEntity.name ?abilityName ;
+      :Ability.keyBind ?keyBind ;
+      :Ability.damageType ?dmgType .
+}
+ORDER BY ?champName
+--------------------------------------------------
+5. == Prikaz championa sa opcionim podacima o skinovima i ceni u RP ==
+
+PREFIX : <http://example.org/lol/ontology#>
+
+SELECT ?champName ?skinName ?rp
+WHERE {
+  ?c a :Champion ;
+     :GameEntity.name ?champName .
+  OPTIONAL {
+    ?c :Champion.hasSkin ?skin .
+    ?skin :GameEntity.name ?skinName ;
+          :Skin.rpCost ?rp .
+  }
+}
+ORDER BY ?champName
+--------------------------------------------------
+6. == Objedinjeni prikaz championa i profesionalnih igrača (UNION) ==
+
+PREFIX : <http://example.org/lol/ontology#>
+
+SELECT ?category ?name
+WHERE {
+  {
+    ?s a :Champion ;
+       :GameEntity.name ?name .
+    BIND("Champion" AS ?category)
+  }
+  UNION
+  {
+    ?s a :Player ;
+       :GameEntity.name ?name .
+    BIND("Player" AS ?category)
+  }
+}
+ORDER BY ?category ?name
+--------------------------------------------------
+7. == Broj instanci po svakoj klasi u ontologiji (GROUP BY / COUNT) ==
+
+SELECT ?class (COUNT(?s) AS ?instanceCount)
+WHERE {
+  ?s a ?class .
+}
+GROUP BY ?class
+ORDER BY DESC(?instanceCount)
+--------------------------------------------------
+8. == Statistika cena itema (prosečna, minimalna i maksimalna cena) ==
+
+PREFIX : <http://example.org/lol/ontology#>
+
+SELECT (AVG(?cost) AS ?avgCost) (MIN(?cost) AS ?minCost) (MAX(?cost) AS ?maxCost)
+WHERE {
+  ?item a :Item ;
+        :Item.goldCost ?cost .
+}
+
+--------------------------------------------------
+9. == Pregled turnira, odigranih mečeva, datuma i pobedničkih timova ==
+
+PREFIX : <http://example.org/lol/ontology#>
+
+SELECT ?tournamentName ?matchName ?date ?winnerName
+WHERE {
+  ?t a :Tournament ;
+     :GameEntity.name ?tournamentName ;
+     :Tournament.containsMatch ?m .
+  ?m :GameEntity.name ?matchName ;
+     :Match.matchDate ?date ;
+     :Match.wonBy ?team .
+  ?team :GameEntity.name ?winnerName .
+}
+ORDER BY DESC(?date)
+--------------------------------------------------
+10. == Pronalaženje timova bez registrovanih igrača (FILTER NOT EXISTS) ==
+
+PREFIX : <http://example.org/lol/ontology#>
+
+SELECT ?teamName
+WHERE {
+  ?team a :Team ;
+        :GameEntity.name ?teamName .
+  FILTER NOT EXISTS {
+    ?player :Player.playsFor ?team .
+  }
+}
